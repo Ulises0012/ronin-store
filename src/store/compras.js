@@ -21,22 +21,28 @@ export const usePanel = create((set) => ({
   cerrar: () => set({ panel: null }),
   verCarrito: () => set({ panel: { tipo: 'carrito' } }),
   verProducto: (producto) => set({ panel: { tipo: 'vista', producto } }),
-  comprar: (producto, idea = '') => {
+  comprar: (producto, idea = '', cantidad = 1) => {
     const { items, agregar } = useCarrito.getState()
     const linea = items.find((i) => i.id === producto.id && i.idea === idea.trim())
-    if (linea?.cantidad >= 50 || (!linea && items.length >= 30)) {
+    if (
+      !Number.isInteger(cantidad) ||
+      cantidad < 1 ||
+      cantidad + (linea?.cantidad ?? 0) > 50 ||
+      (!linea && items.length >= 30)
+    ) {
       set({
         panel: {
           tipo: 'carrito',
-          aviso: linea
-            ? 'Máximo de 50 unidades por artículo.'
-            : 'Máximo de 30 artículos distintos por pedido.',
+          aviso:
+            linea || cantidad > 50
+              ? 'Máximo de 50 unidades por artículo.'
+              : 'Máximo de 30 artículos distintos por pedido.',
         },
       })
       return
     }
-    agregar(producto, idea)
-    useAviso.getState().mostrar('Agregaste ' + producto.nombre)
+    agregar(producto, idea, cantidad)
+    useAviso.getState().mostrar('Agregaste ' + cantidad + ' × ' + producto.nombre)
     set({ panel: { tipo: 'carrito' } })
   },
 }))

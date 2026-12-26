@@ -1,3 +1,4 @@
+import './ficha.css'
 import { VolverArriba } from './Accesos'
 import './navegacion.css'
 import PanelCompras from './PanelCompras'

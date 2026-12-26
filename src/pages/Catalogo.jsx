@@ -1,3 +1,5 @@
+import Recientes from '../components/Recientes'
+import { rangoPrecios } from '../store/explorar'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTienda } from '../store/tienda'
@@ -26,15 +28,26 @@ export default function Catalogo() {
   const productos = useTienda((s) => s.productos)
 
   const [params, setParams] = useSearchParams()
-  const busqueda=params.get('q')||''
-  function setBusqueda(valor){
-    const nuevo=new URLSearchParams(params)
-    if(valor)nuevo.set('q',valor)
+  const busqueda = params.get('q') || ''
+  function setBusqueda(valor) {
+    const nuevo = new URLSearchParams(params)
+    if (valor) nuevo.set('q', valor)
     else nuevo.delete('q')
-    setParams(nuevo,{replace:true})
+    setParams(nuevo, { replace: true })
   }
-  function filtrar(filtros){
-    setParams(busqueda?{...filtros,q:busqueda}:filtros)
+  const min = params.get('min') ?? ''
+  const max = params.get('max') ?? ''
+  const rango = rangoPrecios(min, max)
+  function precio(campo, valor) {
+    const nuevo = new URLSearchParams(params)
+    if (valor === '') nuevo.delete(campo)
+    else nuevo.set(campo, valor)
+    setParams(nuevo, { replace: true })
+  }
+  function filtrar(filtros) {
+    if (min) filtros.min = min
+    if (max) filtros.max = max
+    setParams(busqueda ? { ...filtros, q: busqueda } : filtros)
   }
   const [orden, setOrden] = useState('destacados')
 
@@ -50,7 +63,8 @@ export default function Catalogo() {
         .filter((s) => s.total > 0)
     : []
 
-  const lista = buscar(productos,categorias,subcategorias,busqueda)
+  const lista = buscar(productos, categorias, subcategorias, busqueda)
+    .filter(rango.incluye)
     .filter((p) => !activa || p.categoria === activa)
     .filter((p) => !subActiva || p.subcategoria === subActiva)
     .sort((a, b) => {
@@ -128,8 +142,58 @@ export default function Catalogo() {
         </div>
       )}
 
+      <div className="rn-precios">
+        <label>
+          Desde ($)
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.01"
+            min="0"
+            placeholder="0.00"
+            value={min}
+            onChange={(e) => precio('min', e.target.value)}
+          />
+        </label>
+        <label>
+          Hasta ($)
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.01"
+            min="0"
+            placeholder="Sin límite"
+            value={max}
+            onChange={(e) => precio('max', e.target.value)}
+          />
+        </label>
+        {(min || max) && (
+          <button
+            className="font-bold text-brand"
+            onClick={() => {
+              const p = new URLSearchParams(params)
+              p.delete('min')
+              p.delete('max')
+              setParams(p)
+            }}
+          >
+            Quitar precios ×
+          </button>
+        )}
+        {estado === 'listo' && (
+          <strong role="status">
+            {rango.valido
+              ? lista.length + (lista.length === 1 ? ' producto' : ' productos')
+              : 'Revisa los límites de precio'}
+          </strong>
+        )}
+      </div>
       {estado !== 'listo' ? (
         <Estado estado={estado} error={error} onReintentar={cargar} />
+      ) : !rango.valido ? (
+        <p className="mt-4">
+          Usa precios positivos o cero. El máximo debe ser igual o mayor que el mínimo.
+        </p>
       ) : lista.length === 0 ? (
         <p className="mt-10 text-lg">
           {productos.length === 0
@@ -143,6 +207,7 @@ export default function Catalogo() {
           ))}
         </div>
       )}
+      {estado === 'listo' && <Recientes />}
     </section>
   )
 }

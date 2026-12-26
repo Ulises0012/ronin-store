@@ -5,11 +5,10 @@ export default function Logo({ className = '' }) {
 
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="28" fill="#3046CE" />
-        <path d="M14 50 L50 14" stroke="#F5F7FF" strokeWidth="4" strokeLinecap="round" />
-        <path d="M18 38 L26 46" stroke="#FFBB87" strokeWidth="4" strokeLinecap="round" />
-      </svg>
+      <span className="relative block size-11 shrink-0 overflow-hidden" aria-hidden="true">
+        <img src="/logooo.png" alt="" width="64" height="64"
+          className="absolute left-1/2 top-1/2 size-16 max-w-none -translate-x-1/2 -translate-y-[44%] object-contain" />
+      </span>
       <span className="font-logo text-xl font-bold uppercase tracking-widest">
         {primera} <span className="text-pop">{resto.join(' ')}</span>
       </span>
