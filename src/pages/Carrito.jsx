@@ -49,7 +49,7 @@ export default function Carrito() {
   const [usaPunto, setUsaPunto] = useState(false)
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState('')
-  const [pedido, setPedido] = useState(leerPedidoGuardado)
+  const [pedido, setPedido] = useState(() => items.length ? null : leerPedidoGuardado())
   const [abrir, setAbrir] = useState(false) // true solo cuando el pedido se acaba de crear
   const [mostrarEnlace, setMostrarEnlace] = useState(false)
 

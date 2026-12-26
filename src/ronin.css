@@ -1,0 +1,124 @@
+﻿.ronin .rounded-2xl { border-radius:20px }
+.ronin .rounded-3xl { border-radius:clamp(24px,3vw,36px) }
+.ronin :is(input,textarea,select)[class*="rounded"] { border-radius:18px }
+.ronin main :is(button,a).rounded-full { border-radius:999px }
+.ronin .ronin-cat { border-radius:clamp(26px,4vw,46px) }
+.ronin .ronin-ficha > div { border-radius:clamp(25px,3vw,38px) }
+.ronin .ronin-lamina,.ronin .ronin-sello { border-radius:clamp(32px,4vw,48px) }
+.ronin .ronin-lamina img { border-radius:clamp(21px,calc(4vw - 11px),37px) }
+.ronin .ronin-controles { border-radius:24px; overflow:hidden }
+.ronin header .ronin-carrito { border-radius:999px }
+.ronin-cuenta {
+  display:grid; place-items:center; min-width:24px; height:24px; padding:0 6px;
+  font-size:.81rem; font-variant-numeric:tabular-nums; line-height:1;
+  color:white; background:var(--color-night); border-radius:999px;
+}
+.ronin header nav a[aria-current="page"] {
+  color:var(--color-aqua); text-decoration:underline; text-underline-offset:7px;
+}
+.ronin-carrito[aria-current="page"] { box-shadow:0 0 0 2px var(--color-night),0 0 0 3px var(--color-aqua) }
+@media (prefers-reduced-motion:no-preference) {
+  .ronin-pagina { animation:ronin-entrada .24s cubic-bezier(.2,.7,.25,1) }
+  .ronin-cuenta { animation:ronin-pulso .3s ease-out }
+  .ronin header nav.lg\:hidden { animation:ronin-entrada .18s ease-out }
+  .ronin header a, .ronin-enlaces a { transition:background-color .18s,color .18s,transform .18s }
+  .ronin-carrito svg { transition:transform .22s ease-out }
+  .ronin-carrito:hover svg { transform:translateX(2px) rotate(-8deg) }
+  .ronin-carrito:active, .ronin-enlaces a:active { transform:scale(.96) }
+}
+@keyframes ronin-entrada { from { opacity:.35; transform:translateY(8px) } to { opacity:1; transform:none } }
+@keyframes ronin-pulso { 0% { transform:scale(.85) } 55% { transform:scale(1.16) } 100% { transform:scale(1) } }
+.ronin header a:hover { color:var(--color-aqua) }
+.ronin header a[href="/carrito"]:hover { background:white; color:var(--color-night) }
+.ronin :focus-visible { outline:3px solid currentColor; outline-offset:4px }
+.ronin-portada { background:#3046ce; color:white; overflow:hidden }
+.ronin-interior {
+  display:grid; grid-template-columns:1.12fr 1fr; align-items:center;
+  max-width:72rem; padding:clamp(3rem,6vw,5rem) 1rem; margin:auto; gap:4%;
+}
+.ronin-origen,.ronin-ref,.ronin-controles span {
+  font:700 .77rem var(--font-logo); letter-spacing:.13em; text-transform:uppercase;
+}
+.ronin-origen { display:flex; align-items:center; gap:12px }
+.ronin-origen::before {
+  content:""; width:38px; height:15px; transform:skew(-28deg);
+  background:repeating-linear-gradient(90deg,var(--color-aqua) 0 6px,transparent 6px 10px)
+}
+.ronin-portada h1 {
+  font:700 clamp(3rem,8vw,6.65rem)/.96 var(--font-display);
+  letter-spacing:-.069em; margin:1.6rem 0;
+}
+.ronin-portada em { color:var(--color-aqua); font-style:normal }
+.ronin-intro { max-width:26rem; font-size:clamp(1rem,1.5vw,1.18rem); line-height:1.55 }
+.ronin-enlaces { display:flex; gap:12px; margin-top:2rem; flex-wrap:wrap }
+.ronin-enlaces a { padding:.88rem 1.45rem; font-weight:800; border:1px solid #ffffff99; border-radius:999px }
+.ronin-enlaces a:first-child { background:var(--color-aqua); border-color:transparent; color:var(--color-night) }
+.ronin-enlaces span { margin-left:1rem }
+.ronin-enlaces a:hover { background:white; color:var(--color-night) }
+.ronin-escena { position:relative; isolation:isolate; display:grid; place-items:center; aspect-ratio:1.15 }
+.ronin-escena::before {
+  content:""; position:absolute; inset:-10% -20%; z-index:-2;
+  background-image:radial-gradient(#ffffff60 1px,transparent 1.5px);
+  background-size:15px 15px; mask-image:radial-gradient(ellipse,black 45%,transparent 72%);
+}
+.ronin-escena::after {
+  content:""; position:absolute; inset:8% 9%; background:var(--color-pop);
+  border-radius:42% 58% 55% 45% / 52% 46% 54% 48%; transform:rotate(-7deg); z-index:-1; border:2px solid var(--color-night)
+}
+.ronin-lamina,.ronin-sello {
+  position:relative; width:80%; transform:rotate(3deg); background:white; color:var(--color-night);
+  border:2px solid; padding:10px; box-shadow:0 16px 32px #09175455
+}
+.ronin-lamina img { width:100%; aspect-ratio:1.13; object-fit:cover; background:#dfe5fa }
+.ronin-pie { display:flex; gap:12px; justify-content:space-between; padding:12px 4px 3px; font:700 1.05rem var(--font-display) }
+.ronin-pie strong { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.ronin-pie b { color:#3046ce }
+.ronin-sello { font:700 clamp(3rem,9vw,7rem)/.9 var(--font-logo); text-align:center; padding:9% 0 }
+.ronin-chispa { position:absolute; top:0; left:0; width:21%; transform:rotate(14deg); fill:var(--color-aqua); pointer-events:none }
+.ronin-controles { display:flex; position:absolute; bottom:19%; right:-8%; background:var(--color-night); color:white; align-items:center; transform:rotate(-3deg) }
+.ronin-controles button { width:44px; height:44px; font-size:1.4rem; cursor:pointer }
+.ronin-controles button:hover { background:var(--color-aqua); color:var(--color-night) }
+.ronin main h2.font-display { letter-spacing:-.045em; line-height:1.1; font-size:clamp(1.85rem,3.5vw,2.8rem) }
+.ronin-cat { border:none; min-height:clamp(8rem,17vw,13rem); gap:6px; overflow-wrap:anywhere }
+.ronin-ficha { min-width:0; padding-bottom:1rem;  overflow-wrap:anywhere }
+.ronin-ficha:hover h3 { color:var(--color-brand) }
+.ronin-ficha :is(img,.aspect-4\/3) { aspect-ratio:1 }
+.ronin-ref { margin:.9rem 0 .25rem; font-size:.69rem; color:var(--color-brand) }
+.ronin-ficha h3 { line-height:1.2 }
+.ronin-pasos li { border:0; border-radius:28px; box-shadow:0 6px 24px #1119330c }
+.ronin-pasos li span { background:var(--color-aqua); color:var(--color-night); border-radius:50%; font-size:1.2rem; letter-spacing:-.03em }
+@media(max-width:760px){
+ .ronin-interior { grid-template-columns:1fr; gap:2rem; padding:2.4rem 1.2rem 3rem }
+ .ronin-portada h1 { font-size:clamp(3rem,15vw,5.5rem); margin:1.15rem 0 }
+ .ronin-enlaces { margin-top:1.25rem; gap:8px }
+ .ronin-enlaces a { padding:.8rem .9rem; font-size:.94rem }
+ .ronin-enlaces span { margin-left:.25rem }
+ .ronin-escena { width:min(100%,26rem); margin:auto }
+ .ronin-pie,.ronin-ficha h3,.ronin-cat { font-size:1rem }
+ .ronin-cat { padding:12px }
+ .ronin header > div { gap:4px; padding-inline:10px; flex-wrap:wrap }
+ .ronin header > div > div { gap:4px }
+ .ronin header .font-logo { font-size:.95rem; letter-spacing:.04em }
+ .ronin header :is(button,a[href="/carrito"]) { padding-inline:8px; font-size:.9rem }
+ .ronin header a[href="/carrito"] { gap:3px }
+}
+.ronin-interior > *, .ronin-lamina, .ronin-pie strong { min-width:0 }
+.ronin-escena { grid-template-columns:minmax(0,1fr) }
+.ronin-pie b { flex-shrink:0 }
+
+.ronin {
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,sans-serif;
+  font-family:var(--font-body);
+}
+.ronin .font-display { letter-spacing:-.025em }
+.ronin .ronin-portada,.ronin main .patron-puntos {
+  border-radius:clamp(24px,3vw,42px);
+  margin-inline:clamp(8px,1.4vw,20px);
+  overflow:hidden;
+}
+.ronin .ronin-portada { margin-block:14px }
+.ronin .ronin-cat,.ronin .ronin-ficha > div { overflow:hidden; isolation:isolate }
+.ronin .ronin-cat > .absolute { border-radius:inherit }
+.ronin .ronin-ficha { background:var(--color-card); border-radius:clamp(25px,3vw,38px); box-shadow:0 6px 22px #1119330c }
+.ronin .ronin-ficha > :is(span,h3,p) { padding-inline:clamp(12px,2vw,18px) }

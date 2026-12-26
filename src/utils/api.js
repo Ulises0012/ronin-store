@@ -1,4 +1,4 @@
-const API_URL = 'https://ronin-api-aj8j.onrender.com';
+const API_URL = import.meta.env.DEV ? '' : 'https://ronin-api-aj8j.onrender.com';
 
 export async function api(ruta, { method = 'GET', body, formData } = {}) {
   const opciones = {

@@ -1,3 +1,4 @@
+import Favoritos from './pages/Favoritos'
 import { Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 import TiendaLayout from './components/TiendaLayout'
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/catalogo" element={<Catalogo />} />
           <Route path="/producto/:id" element={<Producto />} />
+          <Route path="/favoritos" element={<Favoritos />} />
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/personalizar" element={<Personalizar />} />
           <Route path="/preguntas" element={<Preguntas />} />

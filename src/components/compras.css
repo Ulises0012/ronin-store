@@ -1,0 +1,313 @@
+﻿.ronin .rc-guardados,
+.rc-favorito,
+.rc-cerrar,
+.rc-acciones button,
+.rc-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ronin .rc-guardados {
+  position: relative;
+  width: 42px;
+  height: 44px;
+}
+.rc-guardados span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 99px;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--color-aqua);
+  color: var(--color-night);
+}
+.ronin header .ronin-carrito:hover {
+  background: white;
+  color: var(--color-night);
+}
+.rc-favorito,
+.rc-cerrar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: var(--color-blush);
+  color: var(--color-brand);
+}
+.rc-favorito[aria-pressed='true'] {
+  color: var(--color-night);
+  background: var(--color-aqua);
+}
+.rc-fotos .rc-favorito {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  box-shadow: 0 2px 10px #10193220;
+}
+.rc-fotos > a {
+  position: relative;
+  overflow: hidden;
+}
+.rc-fotos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rc-segunda {
+  opacity: 0;
+}
+.rc-fotos a:focus-visible {
+  outline-offset: -5px;
+}
+.rc-acciones {
+  display: flex;
+  gap: 6px;
+  padding: 12px 12px 0;
+}
+.rc-acciones button {
+  min-height: 42px;
+  background: var(--color-blush);
+  color: var(--color-brand);
+  width: 42px;
+}
+.rc-acciones button:last-child {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  color: var(--color-night);
+  background: var(--color-aqua);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.rc-acciones button:hover,
+.rc-principal:hover {
+  background: #3046ce;
+  color: white;
+}
+.rc-panel {
+  padding: 0;
+  border: 0;
+  background: var(--color-card);
+  color: var(--color-ink);
+  max-width: 100vw;
+  max-height: 100dvh;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.rc-panel::backdrop {
+  background: #070e2b80;
+  backdrop-filter: blur(4px);
+}
+.rc-panel button {
+  cursor: pointer;
+}
+.rc-bolsa {
+  margin: 0 0 0 auto;
+  width: min(100%, 455px);
+  height: 100dvh;
+  border-radius: 30px 0 0 30px;
+}
+.rc-contenido {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.rc-bolsa .rc-contenido {
+  height: 100%;
+}
+.rc-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-lavender);
+  padding: 16px 22px;
+}
+.rc-cerrar {
+  font-size: 26px;
+  line-height: 1;
+}
+.rc-lineas,
+.rc-vista {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  min-height: 0;
+}
+.rc-lineas {
+  flex: 1;
+}
+.rc-linea {
+  display: grid;
+  grid-template-columns: clamp(64px, 20vw, 90px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  border-bottom: 1px solid var(--color-lavender);
+  padding: 18px 0;
+}
+.rc-linea b {
+  white-space: nowrap;
+  color: var(--color-brand);
+}
+.rc-unidades {
+  display: flex;
+  align-items: center;
+  border-radius: 99px;
+  background: var(--color-blush);
+  font-weight: 700;
+}
+.rc-unidades button {
+  width: 38px;
+  height: 38px;
+  font-size: 1.2rem;
+}
+.rc-unidades span {
+  min-width: 22px;
+  text-align: center;
+}
+.rc-unidades button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.rc-total {
+  padding: 20px 22px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-lavender);
+}
+.rc-principal {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 16px;
+  font-weight: 800;
+  background: var(--color-aqua);
+  color: var(--color-night);
+}
+.rc-modal {
+  margin: auto;
+  width: min(94vw, 760px);
+  max-height: 90dvh;
+  border-radius: 30px;
+}
+.rc-vista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 22px;
+  padding: 24px;
+}
+.rc-vista > div {
+  min-width: 0;
+}
+@media (hover: hover) {
+  .rc-fotos a:hover .rc-segunda {
+    opacity: 1;
+  }
+  .rc-favorito:hover {
+    transform: scale(1.06);
+  }
+}
+@media (max-width: 520px) {
+  .ronin header > div {
+    padding-inline: 8px;
+  }
+  .ronin header > div > div {
+    gap: 2px;
+  }
+  .ronin header .ronin-carrito {
+    gap: 3px;
+    padding-inline: 7px;
+  }
+  .ronin header button,
+  .ronin header .rc-guardados {
+    min-width: 36px;
+  }
+  .ronin header .font-logo {
+    font-size: 0.82rem;
+  }
+  .ronin header a[href='/'] svg {
+    width: 26px;
+  }
+  .rc-acciones {
+    padding: 10px 8px 0;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .rc-acciones button {
+    width: 36px;
+    min-height: 38px;
+  }
+  .rc-acciones button:last-child {
+    font-size: 0.79rem;
+    flex-basis: 82px;
+  }
+  .rc-fotos .rc-favorito {
+    height: 36px;
+    width: 36px;
+    top: 6px;
+    right: 6px;
+  }
+  .rc-fotos span {
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+  .rc-bolsa {
+    border-radius: 0;
+  }
+  .rc-vista {
+    padding: 16px;
+  }
+  .rc-vista img.aspect-square {
+    max-height: 33dvh;
+    object-fit: contain;
+    background: var(--color-blush);
+  }
+}
+@media (max-width: 400px) {
+  .ronin header .font-logo {
+    max-width: 54px;
+    line-height: 1;
+  }
+  .ronin header .rc-guardados {
+    width: 36px;
+  }
+}
+@media (max-height: 470px) {
+  .rc-bolsa .rc-contenido {
+    overflow: auto;
+    display: block;
+  }
+  .rc-lineas {
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rc-panel[open].rc-bolsa {
+    animation: rc-deslizar 0.26s cubic-bezier(0.22, 0.8, 0.23, 1);
+  }
+  .rc-panel[open].rc-modal {
+    animation: ronin-entrada 0.2s ease-out;
+  }
+  .rc-favorito[aria-pressed='true'] svg {
+    animation: ronin-pulso 0.26s ease-out;
+  }
+  .rc-segunda,
+  .rc-favorito,
+  .rc-acciones button,
+  .rc-principal {
+    transition:
+      opacity 0.3s,
+      transform 0.2s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+}
+@keyframes rc-deslizar {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}

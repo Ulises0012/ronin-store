@@ -9,7 +9,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': 'https://ronin-api-aj8j.onrender.com',
+      '/api': { target: 'https://ronin-api-aj8j.onrender.com', changeOrigin: true },
       '/uploads': 'http://localhost:3001',
     },
   },

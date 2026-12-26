@@ -5,8 +5,8 @@ export default function Marquee() {
   const todo = [...mitad, ...mitad]
 
   return (
-    <div className="overflow-hidden bg-brand py-3 text-white" aria-hidden="true">
-      <div className="flex w-max animate-marquee whitespace-nowrap font-logo text-lg font-bold uppercase tracking-widest">
+    <div className="overflow-hidden bg-aqua py-3 text-night" aria-hidden="true">
+      <div className="flex w-max animate-marquee whitespace-nowrap font-logo text-sm font-bold uppercase tracking-widest">
         {todo.map((f, i) => (
           <span key={i} className="px-5">
             {f} ✦

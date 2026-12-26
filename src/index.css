@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #E11D48;
-  --color-pop: #FF9EB5;
-  --color-aqua: #22D3EE;
-  --color-butter: #F2B84B;
-  --color-blush: #FAF5F0;
-  --color-lavender: #F0E4E8;
-  --color-ink: #14121C;
+  --color-brand: #3046CE;
+  --color-pop: #C2AEFF;
+  --color-aqua: #C1F568;
+  --color-butter: #FFBB87;
+  --color-blush: #F5F7FF;
+  --color-lavender: #DFE5FA;
+  --color-ink: #111933;
   --color-card: #FFFFFF;
-  --color-night: #14121C;
+  --color-night: #111933;
   --font-display: "Fredoka", sans-serif;
   --font-body: "Nunito", sans-serif;
   --font-logo: "Chakra Petch", sans-serif;
@@ -24,12 +24,14 @@
 /* Modo oscuro: solo cambian los valores, las clases son las mismas */
 html.dark {
   color-scheme: dark;
-  --color-blush: #0F0D16;
-  --color-lavender: #2B2638;
-  --color-ink: #F3ECEF;
-  --color-card: #1C1828;
-  --color-brand: #F43F5E;
+  --color-blush: #0B1022;
+  --color-lavender: #303D62;
+  --color-ink: #EFF3FF;
+  --color-card: #18213D;
+  --color-brand: #A8BEFF;
 }
+
+html.dark .bg-brand { background-color: #4057D9; }
 
 body {
   background-color: var(--color-blush);

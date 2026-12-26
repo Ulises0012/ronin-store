@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTienda } from '../store/tienda'
-import { useCarrito } from '../store/carrito'
+import { usePanel } from '../store/compras'
+import Favorito from '../components/Favorito'
 import { colorClase } from '../utils/colores'
 import { formatPrecio } from '../utils/format'
 import { whatsappLink } from '../utils/whatsapp'
@@ -13,9 +14,8 @@ import Estado from '../components/Estado'
 export default function Producto() {
   const { id } = useParams()
   const [idea, setIdea] = useState('')
-  const [agregado, setAgregado] = useState(false)
   const [foto, setFoto] = useState(0)
-  const agregar = useCarrito((s) => s.agregar)
+  const agregar = usePanel((s) => s.comprar)
   const subcategorias = useTienda((s) => s.subcategorias)
 
   const estado = useTienda((s) => s.estado)
@@ -28,11 +28,7 @@ export default function Producto() {
   usePageTitle(producto?.nombre)
   const sub = subcategorias.find((s) => s.id === producto?.subcategoria)
 
-  useEffect(() => {
-    setIdea('')
-    setAgregado(false)
-    setFoto(0)
-  }, [id])
+
 
   if (estado !== 'listo') {
     return <Estado estado={estado} error={error} onReintentar={cargar} />
@@ -62,8 +58,6 @@ export default function Producto() {
 
   function handleAgregar() {
     agregar(producto, idea)
-    setAgregado(true)
-    setTimeout(() => setAgregado(false), 2000)
   }
 
   return (
@@ -72,7 +66,7 @@ export default function Producto() {
         <div className="flex flex-col gap-3">
           {imagenes.length > 0 ? (
             <img
-              src={imagenes[foto] ?? imagenes[0]}
+              key={imagenes[foto]} src={imagenes[foto] ?? imagenes[0]}
               alt={producto.nombre}
               className="aspect-square w-full rounded-3xl object-cover"
             />
@@ -115,7 +109,7 @@ export default function Producto() {
     Ver más de {sub.nombre} →
   </Link>
 )}
-          <h1 className="font-display text-4xl font-bold">{producto.nombre}</h1>
+          <div className="flex items-start justify-between gap-2"><h1 className="font-display text-4xl font-bold">{producto.nombre}</h1><Favorito producto={producto}/></div>
           <p className="text-3xl font-bold text-brand">{formatPrecio(producto.precio)}</p>
           <p className="text-lg">{producto.descripcion}</p>
 
@@ -123,7 +117,7 @@ export default function Producto() {
             <label className="flex flex-col gap-2 font-bold">
               Cuéntanos tu idea (diseño, nombre, colores, talla...)
               <textarea
-                value={idea}
+                maxLength={500} value={idea}
                 onChange={(e) => setIdea(e.target.value)}
                 rows={4}
                 className="rounded-2xl border-2 border-lavender bg-card p-3 font-normal"
@@ -135,14 +129,10 @@ export default function Producto() {
             onClick={handleAgregar}
             className="rounded-full bg-brand px-8 py-4 text-center font-bold text-white"
           >
-            {agregado ? '¡Agregado!' : 'Agregar al carrito'}
+            Agregar al carrito
           </button>
 
-          {agregado && (
-            <Link to="/carrito" className="text-center font-bold text-brand">
-              Ver mi carrito →
-            </Link>
-          )}
+
 
           <a
             href={whatsappLink(mensaje)}

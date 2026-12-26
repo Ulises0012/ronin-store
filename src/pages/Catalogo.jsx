@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTienda } from '../store/tienda'
-import { normalizar } from '../utils/format'
+import { buscar } from '../utils/busqueda'
 import { usePageTitle } from '../hooks/usePageTitle'
 import ProductCard from '../components/ProductCard'
 import Estado from '../components/Estado'
@@ -26,7 +26,16 @@ export default function Catalogo() {
   const productos = useTienda((s) => s.productos)
 
   const [params, setParams] = useSearchParams()
-  const [busqueda, setBusqueda] = useState('')
+  const busqueda=params.get('q')||''
+  function setBusqueda(valor){
+    const nuevo=new URLSearchParams(params)
+    if(valor)nuevo.set('q',valor)
+    else nuevo.delete('q')
+    setParams(nuevo,{replace:true})
+  }
+  function filtrar(filtros){
+    setParams(busqueda?{...filtros,q:busqueda}:filtros)
+  }
   const [orden, setOrden] = useState('destacados')
 
   const activa = params.get('categoria')
@@ -41,12 +50,9 @@ export default function Catalogo() {
         .filter((s) => s.total > 0)
     : []
 
-  const lista = productos
+  const lista = buscar(productos,categorias,subcategorias,busqueda)
     .filter((p) => !activa || p.categoria === activa)
     .filter((p) => !subActiva || p.subcategoria === subActiva)
-    .filter((p) =>
-      normalizar(`${p.nombre} ${p.descripcion}`).includes(normalizar(busqueda)),
-    )
     .sort((a, b) => {
       if (orden === 'precio-asc') return a.precio - b.precio
       if (orden === 'precio-desc') return b.precio - a.precio
@@ -85,13 +91,13 @@ export default function Catalogo() {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <button onClick={() => setParams({})} className={estilo(!activa)}>
+        <button onClick={() => filtrar({})} className={estilo(!activa)}>
           Todo
         </button>
         {categorias.map((c) => (
           <button
             key={c.id}
-            onClick={() => setParams({ categoria: c.id })}
+            onClick={() => filtrar({ categoria: c.id })}
             aria-pressed={activa === c.id}
             className={estilo(activa === c.id)}
           >
@@ -103,7 +109,7 @@ export default function Catalogo() {
       {subsDisponibles.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2 border-l-4 border-brand pl-4">
           <button
-            onClick={() => setParams({ categoria: activa })}
+            onClick={() => filtrar({ categoria: activa })}
             aria-pressed={!subActiva}
             className={`${estilo(!subActiva)} text-sm`}
           >
@@ -112,7 +118,7 @@ export default function Catalogo() {
           {subsDisponibles.map((s) => (
             <button
               key={s.id}
-              onClick={() => setParams({ categoria: activa, sub: s.id })}
+              onClick={() => filtrar({ categoria: activa, sub: s.id })}
               aria-pressed={subActiva === s.id}
               className={`${estilo(subActiva === s.id)} text-sm`}
             >
@@ -131,7 +137,7 @@ export default function Catalogo() {
             : 'No encontramos productos con esos filtros.'}
         </p>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {lista.map((p) => (
             <ProductCard key={p.id} producto={p} />
           ))}
